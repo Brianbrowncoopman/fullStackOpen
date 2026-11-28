@@ -1,0 +1,40 @@
+{
+  "persons": [
+    {
+      "name": "Ada Lovelace",
+      "number": "39-44-532352",
+      "id": "2"
+    },
+    {
+      "name": "mathilda brown",
+      "number": "+56965987648",
+      "id": "7UUS0Vyonbs"
+    },
+    {
+      "name": "peter parker",
+      "number": "+56969598969",
+      "id": "w01O_336dyE"
+    },
+    {
+      "name": "bruno dias",
+      "number": "+56654563215",
+      "id": "yf4OfBsYV7o"
+    },
+    {
+      "name": "rewxrfgw",
+      "number": "2536988725",
+      "id": "EzL9EhVJiJo"
+    },
+    {
+      "name": "hujo",
+      "number": "43134`23",
+      "id": "zdGrc14sC1Q"
+    },
+    {
+      "name": "brian brown",
+      "number": "+56951397667",
+      "id": "kW0GNX4usC8"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
