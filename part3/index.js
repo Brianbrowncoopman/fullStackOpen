@@ -1,6 +1,8 @@
 const express = require('express')
 const app = express()
 
+app.use(express.json())
+
 let persons = [
   {
     id: '1',
@@ -23,6 +25,11 @@ let persons = [
     number: '39-23-642312'
   }
 ]
+
+const generatedId = () => {
+    return String(Math.floor(Math.random() * 1000000))
+}
+
 
 app.get('/api/persons', (request, response) => {
   response.json(persons)
@@ -61,6 +68,38 @@ app.delete('/api/persons/:id', (request, response) => {
 
   persons = persons.filter((p) => p.id !== id)
   response.status(204).end()
+})
+
+app.post('/api/persons', (request, response) => {
+    const body = request.body
+
+    const name = typeof body?.name === 'string' ? body.name.trim() : ''
+    const number = typeof body?.number === 'string' ? body.number.trim() : ''
+
+    if (!name || !number) {
+        return response.status(400).json({
+            error: 'name or number missing'
+        })
+    }
+    
+    const nameExist = persons.some(
+        (person) => person.name.toLowerCase() === name.toLowerCase()
+    )
+
+    if (nameExist) {
+        return response.status(400).json({
+            error: 'name must be unique'
+        })
+    }
+
+    const person = {
+        id: generatedId(),
+        name,
+        number
+    }
+
+    persons = persons.concat(person)
+    response.status(201).json(person)
 })
 
 const PORT = process.env.PORT || 3001
